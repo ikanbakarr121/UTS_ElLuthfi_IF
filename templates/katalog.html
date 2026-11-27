@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Katalog{% endblock %}
+{% block content %}
+<h1>Katalog Buku</h1>
+<form class="filters" action="{{ url_for('katalog') }}" method="get">
+  <label>Kata kunci
+    <input type="text" name="q" value="{{ query.q }}" placeholder="Judul atau penulis">
+  </label>
+  <label>Genre
+    <select name="genre">
+      <option value="">Semua</option>
+      {% for g in genres %}<option value="{{ g }}" {{ 'selected' if g == query.genre }}>{{ g }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Bahasa
+    <select name="language">
+      <option value="">Semua</option>
+      {% for l in languages %}<option value="{{ l }}" {{ 'selected' if l == query.language }}>{{ l }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Rating minimal
+    <select name="min_rating">
+      {% for r in [0, 3.5, 4.0, 4.25, 4.5] %}
+      <option value="{{ r }}" {{ 'selected' if r == query.min_rating }}>{{ 'Semua' if r == 0 else '≥ ' ~ (r | koma) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Urutkan
+    <select name="sort">
+      {% for key, opt in sort_options.items() %}<option value="{{ key }}" {{ 'selected' if key == query.sort }}>{{ opt[2] }}</option>{% endfor %}
+    </select>
+  </label>
+  <div class="filter-actions">
+    <button type="submit">Terapkan</button>
+    <a class="reset" href="{{ url_for('katalog') }}">Reset</a>
+  </div>
+</form>
+
+<p class="result-info" id="result-info">
+  {% if result.total %}
+    Menampilkan {{ (result.page - 1) * 20 + 1 }}–{{ (result.page - 1) * 20 + result.items|length }} dari <strong>{{ result.total | ribuan }}</strong> buku
+    {% if query.q %} untuk kata kunci "<strong>{{ query.q }}</strong>"{% endif %}
+  {% endif %}
+</p>
+
+{% if result.total == 0 %}
+  <div class="empty">
+    <p><strong>Buku tidak ditemukan.</strong></p>
+    <p>Coba kata kunci lain, kurangi filter, atau <a href="{{ url_for('katalog') }}">reset pencarian</a>.</p>
+  </div>
+{% else %}
+  {% set books = result.items %}{% set start = (result.page - 1) * 20 %}
+  {% include "_book_table.html" %}
+
+  <nav class="pager">
+    {% set args = request.args.to_dict() %}
+    {% if result.page > 1 %}{% set _ = args.update({'page': result.page - 1}) %}<a href="{{ url_for('katalog', **args) }}">← Sebelumnya</a>{% endif %}
+    <span>Halaman {{ result.page }} dari {{ result.pages }}</span>
+    {% if result.page < result.pages %}{% set _ = args.update({'page': result.page + 1}) %}<a href="{{ url_for('katalog', **args) }}">Berikutnya →</a>{% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

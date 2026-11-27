@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Temukan bacaan berikutnya dengan lebih cepat</h1>
+  <p>RakPilih merangkum {{ summary.total_books | ribuan }} buku terpopuler beserta rating dari {{ summary.total_ratings | ribuan }} penilaian pembaca, supaya kamu bisa mencari, menyaring, dan membandingkan buku di satu tempat.</p>
+  <form class="search-big" action="{{ url_for('katalog') }}" method="get">
+    <input type="text" name="q" placeholder="Cari judul atau penulis, mis. Harry Potter" aria-label="Cari buku">
+    <select name="genre" aria-label="Genre">
+      <option value="">Semua genre</option>
+      {% for g in genres %}<option value="{{ g }}">{{ g }}</option>{% endfor %}
+    </select>
+    <button type="submit">Cari</button>
+  </form>
+</section>
+
+<section class="stats">
+  <div class="stat"><span class="stat-num">{{ summary.total_books | ribuan }}</span><span class="stat-label">Buku</span></div>
+  <div class="stat"><span class="stat-num">{{ summary.total_authors | ribuan }}</span><span class="stat-label">Penulis</span></div>
+  <div class="stat"><span class="stat-num">{{ summary.total_genres }}</span><span class="stat-label">Genre</span></div>
+  <div class="stat"><span class="stat-num">{{ summary.avg_rating | koma }}</span><span class="stat-label">Rata-rata rating</span></div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Paling direkomendasikan</h2>
+    <a href="{{ url_for('katalog', sort='rekomendasi') }}">Lihat semua →</a>
+  </div>
+  <p class="muted small">Diurutkan dengan skor tertimbang yang menggabungkan rata-rata rating dan jumlah penilai, sehingga buku dengan sedikit penilai tidak langsung berada di atas.</p>
+  <div class="cards">
+    {% for b in top_books %}
+    <a class="card" href="{{ url_for('detail', book_id=b.book_id) }}">
+      <span class="tag">{{ b.genre }}</span>
+      <span class="card-title">{{ b.title }}</span>
+      <span class="card-author">{{ b.authors }}</span>
+      <span class="card-meta">★ {{ b.average_rating | koma }} · {{ b.ratings_count | ribuan }} penilai</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Jelajahi per genre</h2>
+  <div class="chips">
+    {% for g in genres %}<a class="chip" href="{{ url_for('katalog', genre=g) }}">{{ g }}</a>{% endfor %}
+  </div>
+</section>
+{% endblock %}

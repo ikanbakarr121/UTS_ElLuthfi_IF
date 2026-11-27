@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('katalog') }}">Katalog</a> / <a href="{{ url_for('katalog', genre=book.genre) }}">{{ book.genre }}</a></p>
+<div class="detail">
+  <div>
+    <h1>{{ book.title }}</h1>
+    <p class="author">oleh {{ book.authors }}</p>
+    <dl class="meta">
+      <dt>Genre utama</dt><dd>{{ book.genre }}</dd>
+      <dt>Tahun terbit asli</dt><dd>{{ book.year | tahun }}</dd>
+      <dt>Bahasa</dt><dd>{{ book.language }}</dd>
+      <dt>Rata-rata rating</dt><dd><strong>{{ book.average_rating | koma }}</strong> dari 5</dd>
+      <dt>Jumlah penilai</dt><dd>{{ book.ratings_count | ribuan }}</dd>
+      <dt>Skor rekomendasi</dt><dd>{{ book.score | koma(3) }}</dd>
+    </dl>
+    <p class="small muted">Lihat ulasan lengkap di <a href="https://www.goodreads.com/book/show/{{ book.goodreads_book_id }}" target="_blank" rel="noopener">Goodreads</a>.</p>
+  </div>
+  <div class="panel">
+    <h2>Distribusi rating</h2>
+    {% for d in book.distribution %}
+    <div class="bar-row">
+      <span class="bar-label">{{ d.star }} ★</span>
+      <span class="bar-track"><span class="bar-fill" style="width: {{ d.pct }}%"></span></span>
+      <span class="bar-val">{{ d.pct | koma(1) }}%</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<section>
+  <h2>Buku serupa di genre {{ book.genre }}</h2>
+  {% set books = book.similar %}{% set start = 0 %}
+  {% include "_book_table.html" %}
+</section>
+{% endblock %}

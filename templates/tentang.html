@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Tentang Data{% endblock %}
+{% block content %}
+<h1>Tentang Data</h1>
+<div class="panel prose">
+  <p><strong>Sumber:</strong> dataset <em>goodbooks-10k</em> oleh Zygmunt Zając, <a href="https://github.com/zygmuntz/goodbooks-10k" target="_blank" rel="noopener">github.com/zygmuntz/goodbooks-10k</a>, diambil dari data publik Goodreads.</p>
+  <p><strong>Lisensi:</strong> Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Data olahan di aplikasi ini juga dibagikan dengan lisensi yang sama.</p>
+  <p><strong>Isi yang dipakai:</strong> {{ summary.total_books | ribuan }} buku dari <code>books.csv</code> (judul, penulis, tahun, bahasa, rating), ditambah genre utama yang diturunkan dari <code>book_tags.csv</code> dan <code>tags.csv</code>.</p>
+  <p><strong>Keterbatasan:</strong></p>
+  <ul>
+    <li>Hanya 10.000 buku paling populer di Goodreads, sehingga buku kurang populer dan buku lokal jarang muncul.</li>
+    <li>Mayoritas buku berbahasa Inggris; buku berbahasa Indonesia sangat sedikit.</li>
+    <li>Data rating merupakan snapshot sekitar tahun 2017 dan tidak diperbarui.</li>
+    <li>Genre diambil dari tag pengguna, sehingga bisa kurang tepat untuk sebagian buku.</li>
+  </ul>
+</div>
+{% endblock %}

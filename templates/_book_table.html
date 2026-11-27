@@ -1,0 +1,18 @@
+<table class="books">
+  <thead>
+    <tr><th>#</th><th>Judul</th><th>Penulis</th><th>Genre</th><th>Tahun</th><th class="num">Rating</th><th class="num">Jumlah penilai</th></tr>
+  </thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td class="muted">{{ start + loop.index }}</td>
+      <td><a href="{{ url_for('detail', book_id=b.book_id) }}">{{ b.title }}</a></td>
+      <td>{{ b.authors }}</td>
+      <td><span class="tag">{{ b.genre }}</span></td>
+      <td>{{ b.year | tahun }}</td>
+      <td class="num"><strong>{{ b.average_rating | koma }}</strong></td>
+      <td class="num">{{ b.ratings_count | ribuan }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>

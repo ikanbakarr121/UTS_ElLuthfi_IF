@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Statistik{% endblock %}
+{% block content %}
+<h1>Ringkasan Statistik</h1>
+<section class="stats">
+  <div class="stat"><span class="stat-num">{{ summary.total_books | ribuan }}</span><span class="stat-label">Buku</span></div>
+  <div class="stat"><span class="stat-num">{{ summary.total_authors | ribuan }}</span><span class="stat-label">Penulis</span></div>
+  <div class="stat"><span class="stat-num">{{ summary.avg_rating | koma }}</span><span class="stat-label">Rata-rata rating</span></div>
+  <div class="stat"><span class="stat-num">{{ summary.total_ratings | ribuan }}</span><span class="stat-label">Total penilaian</span></div>
+</section>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Jumlah buku per genre</h2>
+    <table class="books compact">
+      <thead><tr><th>Genre</th><th>Jumlah</th><th class="num">Rata-rata rating</th></tr></thead>
+      <tbody>
+      {% for g in genre_stats %}
+        <tr>
+          <td><a href="{{ url_for('katalog', genre=g.genre) }}">{{ g.genre }}</a></td>
+          <td><span class="inline-bar"><span style="width: {{ g.bar }}%"></span></span> {{ g.jumlah | ribuan }}</td>
+          <td class="num">{{ g.rata_rating | koma }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>Sebaran rata-rata rating</h2>
+    {% for b in buckets %}
+    <div class="bar-row">
+      <span class="bar-label wide">{{ b.label }}</span>
+      <span class="bar-track"><span class="bar-fill" style="width: {{ b.bar }}%"></span></span>
+      <span class="bar-val">{{ b.jumlah | ribuan }}</span>
+    </div>
+    {% endfor %}
+    <p class="small muted">Sebagian besar buku berada di rentang 3,75–4,24 karena dataset hanya memuat buku yang paling banyak dinilai.</p>
+  </section>
+</div>
+{% endblock %}

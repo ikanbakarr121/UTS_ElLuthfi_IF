@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RakPilih{% endblock %} · RakPilih</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">RakPilih</a>
+      <nav>
+        <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Beranda</a>
+        <a href="{{ url_for('katalog') }}" class="{{ 'active' if request.endpoint in ('katalog', 'detail') }}">Katalog</a>
+        <a href="{{ url_for('statistik') }}" class="{{ 'active' if request.endpoint == 'statistik' }}">Statistik</a>
+        <a href="{{ url_for('tentang') }}" class="{{ 'active' if request.endpoint == 'tentang' }}">Tentang Data</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer">
+    Data: goodbooks-10k (Zygmunt Zając), CC BY-SA 4.0 · Prototipe tugas Rekayasa Perangkat Lunak
+  </footer>
+</body>
+</html>
